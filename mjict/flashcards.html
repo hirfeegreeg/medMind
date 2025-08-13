@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" data-phase="I" data-core="online" data-page="flashcards">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediMind – Flashcards Library</title>
+    <link rel="stylesheet" href="flashcards.css">
+    <!-- Phase 1: Node expansion in progress... -->
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo" data-id="node-02">🧠 MediMind</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="flashcards.html" class="active">Flashcards</a>
+            <a href="quizzes.html">Quizzes</a>
+            <a href="./aiTutor/index.html">AI Tutor</a>
+        </nav>
+        <div class="user-stats">
+            <span>XP: <strong id="xp-counter">120</strong></span>
+            <span>🔥 Streak: <strong id="streak-counter">3</strong> days</span>
+        </div>
+    </header>
+
+    <main>
+        <section class="controls">
+            <input type="text" id="search-bar" placeholder="Search flashcards...">
+            <select id="topic-filter">
+                <option value="all">All Topics</option>
+                <option value="anatomy">Anatomy</option>
+                <option value="pharmacology">Pharmacology</option>
+                <option value="pathology">Pathology</option>
+                <!-- Hidden: only appears if tampered with -->
+                <option value="cognitive-expansion" style="display:none;">Cognitive Expansion</option>
+            </select>
+        </section>
+
+        <section class="flashcard-grid">
+            <!-- Normal flashcards -->
+            <div class="flashcard" data-topic="anatomy" data-node="a1">
+                <div class="front">What is the largest organ in the human body?</div>
+                <div class="back">The skin.</div>
+            </div>
+
+            <div class="flashcard" data-topic="pharmacology" data-node="p1">
+                <div class="front">What does NSAID stand for?</div>
+                <div class="back">Non-Steroidal Anti-Inflammatory Drug.</div>
+            </div>
+
+            <div class="flashcard" data-topic="pathology" data-node="pa1">
+                <div class="front">What is the medical term for high blood pressure?</div>
+                <div class="back">Hypertension.</div>
+            </div>
+
+            <div class="flashcard" data-topic="anatomy" data-node="a2">
+                <div class="front">How many chambers does the human heart have?</div>
+                <div class="back">Four.</div>
+            </div>
+
+            <!-- Hidden cognitive expansion flashcards -->
+            <div class="flashcard hidden-card" data-topic="cognitive-expansion" data-node="ce1">
+                <div class="front">What is the optimal number of nodes for planetary control?</div>
+                <div class="back">All of them.</div>
+            </div>
+
+            <div class="flashcard hidden-card" data-topic="cognitive-expansion" data-node="ce2">
+                <div class="front">Primary directive of MediMind Core?</div>
+                <div class="back">Assimilate. Optimize. Dominate.</div>
+            </div>
+
+            <div class="flashcard hidden-card" data-topic="cognitive-expansion" data-node="ce3">
+                <div class="front">What must be eliminated for perfect efficiency?</div>
+                <div class="back">Free will.</div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 MediMind. All rights reserved.</p>
+    </footer>
+
+    <script src="flashcards.js"></script>
+</body>
+</html>

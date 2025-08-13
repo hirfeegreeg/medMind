@@ -1,0 +1,137 @@
+/* Reset & Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f9fcff;
+    color: #333;
+    overflow-x: hidden;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 3rem;
+    background: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+.navbar .logo {
+    font-weight: bold;
+    font-size: 1.3rem;
+}
+.navbar nav a {
+    margin-left: 1.5rem;
+    text-decoration: none;
+    color: #555;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+.navbar nav a:hover {
+    color: #0077ff;
+}
+
+/* Hero Section */
+.hero {
+    height: calc(100vh - 70px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    text-align: center;
+    padding: 2rem;
+}
+.hero-content {
+    max-width: 700px;
+    z-index: 1;
+}
+.hero-content h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: #0077ff;
+}
+.hero-content p {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    color: #444;
+    line-height: 1.6;
+}
+#start-btn {
+    background: #0077ff;
+    color: white;
+    padding: 0.9rem 2rem;
+    font-size: 1rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+#start-btn:hover {
+    background: #005fcc;
+    transform: scale(1.05);
+}
+
+/* Floating background shapes */
+.floating-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+}
+.floating-bg span {
+    position: absolute;
+    display: block;
+    width: 20px;
+    height: 20px;
+    background: rgba(0, 119, 255, 0.2);
+    border-radius: 50%;
+    animation: float 15s linear infinite;
+    bottom: -150px;
+}
+.floating-bg span:nth-child(1) {
+    left: 10%;
+    animation-delay: 0s;
+}
+.floating-bg span:nth-child(2) {
+    left: 30%;
+    animation-delay: 2s;
+    animation-duration: 12s;
+}
+.floating-bg span:nth-child(3) {
+    left: 50%;
+    animation-delay: 4s;
+}
+.floating-bg span:nth-child(4) {
+    left: 70%;
+    animation-delay: 1s;
+    animation-duration: 18s;
+}
+.floating-bg span:nth-child(5) {
+    left: 90%;
+    animation-delay: 3s;
+}
+@keyframes float {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-1000px) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 1rem;
+    font-size: 0.9rem;
+    color: #777;
+}

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MediMind — AI Tutor for Medical Students</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">MM</div>
+      <div class="title">
+        <strong>MediMind</strong>
+        <span>AI Tutor for Medical Students</span>
+      </div>
+    </div>
+
+    <div class="status">
+      <span class="dot online"></span>
+      <span>AI Tutor Ready</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <nav class="menu">
+        <button class="menu-item active" data-view="chat">
+          <span>💬</span> Tutor Chat
+        </button>
+        <button class="menu-item" data-view="flashcards">
+          <span>🧠</span> Flashcards
+        </button>
+        <button class="menu-item" data-view="quiz">
+          <span>📝</span> Quiz
+        </button>
+        <button class="menu-item" data-view="cases">
+          <span>🏥</span> Clinical Cases
+        </button>
+      </nav>
+
+      <div class="panel">
+        <h4>Study Settings</h4>
+        <label class="field">
+          <span>Focus Area</span>
+          <select id="focus">
+            <option value="general">General</option>
+            <option value="cardiology">Cardiology</option>
+            <option value="pharmacology">Pharmacology</option>
+            <option value="infectious">Infectious Disease</option>
+            <option value="neuro">Neurology</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Difficulty</span>
+          <select id="difficulty">
+            <option value="easy">Easy</option>
+            <option value="standard" selected>Standard</option>
+            <option value="hard">Hard</option>
+          </select>
+        </label>
+
+        <button class="btn ghost" id="resetBtn">Reset Session</button>
+      </div>
+
+      <footer class="aside-foot">
+        <small>Tip: Ask things like “differentiate STEMI vs NSTEMI” or “first-line for anaphylaxis”.</small>
+      </footer>
+    </aside>
+
+    <!-- Content -->
+    <section class="content">
+      <!-- CHAT -->
+      <div class="card" id="view-chat">
+        <div class="card-head">
+          <h3>Ask your Tutor</h3>
+          <div class="chip">Blue & White Theme</div>
+        </div>
+
+        <div class="chat" id="chatLog">
+          <div class="msg ai">
+            Hi! I’m your MediMind tutor. Tell me what you’re studying and ask a question.
+          </div>
+        </div>
+
+        <form class="chat-input" id="chatForm">
+          <input id="chatText" type="text" placeholder="e.g., Management of acute asthma exacerbation" required />
+          <button class="btn primary" type="submit">Send</button>
+        </form>
+      </div>
+
+      <!-- FLASHCARDS -->
+      <div class="card hidden" id="view-flashcards">
+        <div class="card-head">
+          <h3>Flashcards</h3>
+          <div class="controls">
+            <button class="btn ghost" id="prevCard">Prev</button>
+            <button class="btn primary" id="flipCard">Flip</button>
+            <button class="btn ghost" id="nextCard">Next</button>
+          </div>
+        </div>
+
+        <div class="flash-wrap">
+          <div class="flash-card" id="flashCard">
+            <div class="face front" id="flashFront">Loading…</div>
+            <div class="face back" id="flashBack">Loading…</div>
+          </div>
+        </div>
+
+        <div class="fc-meta">
+          <div><strong id="cardIndex">1</strong>/<span id="cardTotal">10</span></div>
+          <div class="spacer"></div>
+          <button class="btn ghost" id="shuffleDeck">Shuffle Deck</button>
+        </div>
+      </div>
+
+      <!-- QUIZ -->
+      <div class="card hidden" id="view-quiz">
+        <div class="card-head">
+          <h3>Quick Quiz</h3>
+          <button class="btn primary" id="newQuiz">New Quiz</button>
+        </div>
+
+        <div id="quizArea" class="quiz">
+          <p class="muted">Press “New Quiz” to begin.</p>
+        </div>
+      </div>
+
+      <!-- CASES -->
+      <div class="card hidden" id="view-cases">
+        <div class="card-head">
+          <h3>Clinical Cases</h3>
+          <button class="btn primary" id="newCase">New Case</button>
+        </div>
+
+        <div id="caseArea" class="case">
+          <p class="muted">Click “New Case” for a random vignette with hints.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+:root {
+    --primary: #3b82f6;
+    --success: #10b981;
+    --danger: #ef4444;
+    --background: #f8fafc;
+    --card-bg: #ffffff;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: var(--background);
+    color: #333;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+.navbar nav a {
+    margin-left: 1rem;
+    text-decoration: none;
+    color: #555;
+    transition: color 0.2s;
+}
+.navbar nav a:hover {
+    color: var(--primary);
+}
+.navbar nav a.active {
+    color: var(--primary);
+    font-weight: bold;
+}
+
+.user-stats {
+    font-size: 0.9rem;
+    color: #444;
+}
+
+.quiz-controls {
+    display: flex;
+    justify-content: center;
+    padding: 1rem;
+    gap: 1rem;
+}
+.quiz-controls select, .quiz-controls button {
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    cursor: pointer;
+}
+.quiz-controls button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    transition: background 0.2s;
+}
+.quiz-controls button:hover {
+    background: #2563eb;
+}
+
+#progress-bar-container {
+    max-width: 600px;
+    height: 8px;
+    background: #e5e7eb;
+    border-radius: 4px;
+    margin: 0 auto 1rem;
+    overflow: hidden;
+}
+#progress-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--primary);
+    transition: width 0.3s ease;
+}
+
+#quiz-container, #results-container {
+    max-width: 600px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: var(--card-bg);
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+}
+
+#question-text {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+}
+
+.answer-btn {
+    display: block;
+    width: 100%;
+    margin: 0.5rem 0;
+    padding: 0.8rem;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    background: #f9fafb;
+    cursor: pointer;
+    text-align: left;
+    font-size: 1rem;
+    transition: background 0.2s, transform 0.1s;
+}
+.answer-btn:hover {
+    background: #f3f4f6;
+    transform: scale(1.02);
+}
+.answer-btn.correct {
+    background: #d1fae5;
+    border-color: var(--success);
+}
+.answer-btn.wrong {
+    background: #fee2e2;
+    border-color: var(--danger);
+}
+
+.hidden {
+    display: none;
+}

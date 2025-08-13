@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" data-phase="I" data-core="online" data-page="quizzes">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediMind – Quizzes</title>
+    <link rel="stylesheet" href="quizzes.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo" data-id="node-03">🧠 MediMind</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="flashcards.html">Flashcards</a>
+            <a href="quizzes.html" class="active">Quizzes</a>
+            <a href="./aiTutor/index.html">AI Tutor</a>
+        </nav>
+        <div class="user-stats">
+            <span>XP: <strong id="xp-counter">150</strong></span>
+            <span>🔥 Streak: <strong id="streak-counter">3</strong> days</span>
+        </div>
+    </header>
+
+    <main>
+        <section class="quiz-controls">
+            <select id="quiz-topic">
+                <option value="random">🎯 Random Mix</option>
+                <option value="anatomy">🫀 Anatomy</option>
+                <option value="pharmacology">💊 Pharmacology</option>
+                <option value="pathology">🦠 Pathology</option>
+                <!-- Hidden category -->
+                <option value="cognitive-expansion" style="display:none;">🔒 Cognitive Expansion</option>
+            </select>
+            <button id="start-quiz">Start Quiz</button>
+        </section>
+
+        <div id="progress-bar-container" class="hidden">
+            <div id="progress-bar"></div>
+        </div>
+
+        <section id="quiz-container" class="hidden">
+            <div id="question-text"></div>
+            <div id="answers-container"></div>
+            <button id="next-btn" disabled>Next ➡</button>
+        </section>
+
+        <section id="results-container" class="hidden">
+            <h2>✅ Quiz Complete!</h2>
+            <p>Your Score: <span id="final-score"></span></p>
+            <button id="restart-quiz">🔄 Try Again</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 MediMind. All rights reserved.</p>
+    </footer>
+
+    <script src="quizzes.js"></script>
+</body>
+</html>
